@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="dyftec/tokens.css">
-<link rel="stylesheet" href="styles.css?v=1">
+<link rel="stylesheet" href="styles.css?v=2">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -27,12 +27,11 @@
     <img class="logo-on-light" src="dyftec/logo/dyftec-horizontal-color.webp" alt="" width="168" height="42">
   </a>
   <nav class="bar__nav" id="menu" aria-label="Principal">
-    <!-- Mientras solo existe el Inicio, el menú lleva a su sección. Cambiar a las páginas cuando estén. -->
-    <a href="#como-funciona">dyMap</a>
-    <a href="#sectores">Sectores</a>
-    <a href="#personas">Precios</a>
-    <a href="#como-trabajamos">Nosotros</a>
-    <a href="#demo">Contacto</a>
+    <a href="dymap.html">dyMap</a>
+    <div class="nav-group"><a class="nav-group__top" href="sanidad.html">Sectores</a><div class="nav-sub"><a href="sanidad.html">Sanidad</a><a href="industria.html">Industria</a><a href="proyectos-fabricacion.html">Proyectos y fabricación</a></div></div>
+    <a href="precios.html">Precios</a>
+    <a href="nosotros.html">Nosotros</a>
+    <a href="contacto.html">Contacto</a>
     <span class="bar__sep" aria-hidden="true"></span>
     <a class="bar__small" href="https://dyftec.com/intranet/" rel="noopener">Acceso clientes</a>
     <a class="bar__small" href="#" aria-label="English (próximamente)" title="Versión en inglés: próximamente">EN</a>
@@ -55,7 +54,7 @@
       <p class="hero__lead">dyMap conecta cada equipo con su ubicación, su documentación y su historial de mantenimiento. Para hospitales, industria y proyectos que ya no caben en un Excel.</p>
       <div class="hero__actions">
         <a class="btn btn--light" href="#demo">Solicitar demo</a>
-        <a class="btn btn--ghost" href="#ejemplo">Ver cómo funciona dyMap</a>
+        <a class="btn btn--ghost" href="dymap.html">Ver cómo funciona dyMap</a>
       </div>
     </div>
     <img class="hero__mark" src="img/dyftec-isotipo-color-1040.webp" alt="" width="520" height="321" fetchpriority="high">
@@ -133,14 +132,17 @@
         <h3 class="sector__claim">dyftec, tecnología que cuida la salud.</h3>
         <p>Parque electromédico, UCI y quirófanos. Cada equipo localizado, revisado y con su historial a mano para la auditoría.</p>
         <p>Trazabilidad para requisitos UDI o MDR donde aplique, y conexión con el HIS y el ERP.</p>
+        <a class="link link--light" href="sanidad.html">Ver Sanidad</a>
       </article>
       <article class="sector reveal">
         <h3 class="sector__name">Industria</h3>
         <p>Líneas de producción, utilidades y activos críticos de planta. Todos los activos a la vista, con menos tareas manuales y menos errores.</p>
+        <a class="link" href="industria.html">Ver Industria</a>
       </article>
       <article class="sector reveal">
         <h3 class="sector__name">Proyectos y fabricación</h3>
         <p>Reformas complejas, fabricación de equipos y proyectos llave en mano, con la misma trazabilidad de principio a fin.</p>
+        <a class="link" href="proyectos-fabricacion.html">Ver Proyectos y fabricación</a>
       </article>
     </div>
   </div>
@@ -171,13 +173,13 @@
           <div><dt>Grupo</dt><dd>A medida</dd></div>
         </dl>
         <p class="plans__note">Precios sin impuestos. Cada plan dice qué incluye y qué es un extra: usuarios, almacenamiento, movilidad o informes.</p>
-        <a class="link" href="https://dyftec.com/es/pricing.html" rel="noopener">Ver los precios actuales</a>
+        <a class="link" href="precios.html">Ver los precios</a>
       </div>
 
       <div class="roles__panel" role="tabpanel" id="panel-tic" aria-labelledby="tab-tic" hidden>
         <p class="roles__lead">dyMap se integra con ERP, BI, portales y sistemas clínicos.</p>
         <p>Despliegue en la nube o en servidores propios: <mark class="tbc">[POR CONFIRMAR]</mark>. Cumplimiento de ENS y RGPD: <mark class="tbc">[POR CONFIRMAR]</mark>.</p>
-        <a class="link" href="#demo">Pedir la ficha técnica</a>
+        <a class="link" href="dymap.html#ficha-tecnica">Ver la ficha técnica</a>
       </div>
     </div>
   </div>
@@ -239,11 +241,13 @@
     <div class="foot__top">
       <img src="dyftec/logo/dyftec-horizontal-blanco.webp" alt="dyftec" width="176" height="44">
       <nav class="foot__nav" aria-label="Pie">
-        <a href="#como-funciona">dyMap</a>
-        <a href="#sectores">Sectores</a>
-        <a href="#personas">Precios</a>
-        <a href="#como-trabajamos">Nosotros</a>
-        <a href="#demo">Contacto</a>
+        <a href="dymap.html">dyMap</a>
+        <a href="sanidad.html">Sanidad</a>
+        <a href="industria.html">Industria</a>
+        <a href="proyectos-fabricacion.html">Proyectos y fabricación</a>
+        <a href="precios.html">Precios</a>
+        <a href="nosotros.html">Nosotros</a>
+        <a href="contacto.html">Contacto</a>
         <a href="https://dyftec.com/intranet/" rel="noopener">Acceso clientes</a>
       </nav>
       <address class="foot__contact">
@@ -265,6 +269,6 @@
 <!-- Botón fijo en móvil -->
 <a class="sticky-cta btn btn--primary" href="#demo" data-sticky>Solicitar demo</a>
 
-<script src="main.js?v=1" defer></script>
+<script src="main.js?v=2" defer></script>
 </body>
 </html>
