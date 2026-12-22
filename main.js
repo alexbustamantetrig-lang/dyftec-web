@@ -227,3 +227,6 @@
     update();
   }
 })();
+
+// Señal para la animación de entrada de las cabeceras (una sola vez)
+requestAnimationFrame(function () { requestAnimationFrame(function () { document.documentElement.classList.add('is-loaded'); }); });

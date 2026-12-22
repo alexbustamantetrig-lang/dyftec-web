@@ -225,6 +225,20 @@ h1, h2, h3 { font-family: var(--dyftec-titulares); color: var(--ink); font-weigh
 .hero--page { padding: clamp(140px, 16vw, 200px) 0 clamp(72px, 9vw, 120px); }
 .hero--page .hero__title { font-size: clamp(2.25rem, 1.3rem + 3.6vw, 4.25rem); max-width: 18ch; }
 .hero--page .hero__lead { max-width: 52ch; }
+/* Motivo de plantas en las cabeceras interiores: las tres plantas se separan una vez al cargar */
+.hplan { position: absolute; z-index: 0; right: max(var(--m), calc(50% - 680px)); bottom: 6%; width: min(38vw, 540px); pointer-events: none; overflow: visible; }
+.hplan__floor { transform: translateY(calc(var(--f) * -4px)); transition: transform 1100ms var(--ease-out); transition-delay: calc(var(--f) * 90ms + 150ms); }
+@media (prefers-reduced-motion: reduce) { .hplan__floor { transition: none; } }
+.is-loaded .hplan__floor { transform: translateY(calc(var(--f) * -62px)); }
+.hplan__floor:not(:last-child) { opacity: 0.45; }
+.hplan__slab { fill: rgba(30, 62, 120, 0.55); stroke: rgba(46, 192, 201, 0.35); stroke-width: 1; }
+.hplan__floor:last-child .hplan__slab { stroke: rgba(46, 192, 201, 0.8); }
+.hplan__wall { stroke: rgba(180, 200, 240, 0.28); stroke-width: 1; }
+.hplan__dev { fill: #CFE3F5; }
+.hplan__dev.is-warn { fill: #F2C94C; }
+.hplan__dev.is-hit { fill: #fff; }
+.hplan__ring { fill: none; stroke: var(--dyftec-turquesa); stroke-width: 2; }
+.hero--page .hero__inner { position: relative; z-index: 1; }
 
 /* ---------- Problema: con Excel (hoja de cálculo) / con dyMap ---------- */
 .problem__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 24px 48px; }
@@ -263,7 +277,7 @@ h1, h2, h3 { font-family: var(--dyftec-titulares); color: var(--ink); font-weigh
 .verbs { display: grid; }
 .verbs button { text-align: left; background: none; border: 0; border-top: 1px solid var(--line); padding: 22px 0 24px; cursor: pointer; color: var(--ink); display: grid; gap: 8px; }
 .verbs button:last-child { border-bottom: 1px solid var(--line); }
-.verbs__w { font: 300 clamp(2.75rem, 1.6rem + 4vw, 5rem)/0.95 var(--dyftec-titulares); letter-spacing: -0.04em; color: #B4BACA; transition: color var(--t-ui); }
+.verbs__w { font: 300 clamp(2.75rem, 1.6rem + 4vw, 5rem)/0.95 var(--dyftec-titulares); letter-spacing: -0.04em; color: #7A8296; transition: color var(--t-ui); }
 .verbs__d { font-size: var(--step-body); color: var(--text); max-width: 44ch; display: grid; grid-template-rows: 0fr; transition: grid-template-rows 400ms var(--ease-out); }
 .verbs__d { overflow: hidden; }
 .verbs button:hover .verbs__w { color: var(--dyftec-azul); }
@@ -567,7 +581,6 @@ h1, h2, h3 { font-family: var(--dyftec-titulares); color: var(--ink); font-weigh
 
 /* Nosotros */
 .manifesto { font-family: var(--dyftec-titulares); font-size: clamp(2.25rem, 1.2rem + 4.4vw, 5rem); line-height: 1.08; color: var(--ink); font-weight: 300; letter-spacing: -0.02em; }
-.manifesto span { font-weight: 500; color: var(--dyftec-violeta); }
 
 /* Contacto */
 .contact { display: grid; border-top: 1px solid var(--line); }
@@ -586,6 +599,7 @@ h1, h2, h3 { font-family: var(--dyftec-titulares); color: var(--ink); font-weigh
    Tablet
    ========================================================= */
 @media (max-width: 1080px) {
+  .hplan { display: none; }
   .bar__nav { gap: 16px; }
   .bar__sep, .bar__small { display: none; }
   .values { grid-template-columns: repeat(2, 1fr); }
