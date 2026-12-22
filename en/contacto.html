@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- PROPUESTA ACADÉMICA: no es la web oficial de dyftec. No quitar el noindex. -->
+<meta name="robots" content="noindex, nofollow">
+<title>Contact · Request a dyMap demo</title>
+<meta name="description" content="Ask for a dyMap demo with equipment like yours, or write to dyftec.">
+<meta name="theme-color" content="#0B1A3A">
+<link rel="icon" href="../dyftec/logo/favicon.ico" sizes="48x48">
+<link rel="icon" href="../dyftec/logo/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../dyftec/logo/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../dyftec/tokens.css">
+<link rel="stylesheet" href="../styles.css?v=4">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#contenido">Skip to content</a>
+
+<header class="bar" data-bar>
+  <a class="bar__logo" href="index.html" aria-label="dyftec, home">
+    <img class="logo-on-dark" src="../dyftec/logo/dyftec-horizontal-blanco.webp" alt="" width="168" height="42">
+    <img class="logo-on-light" src="../dyftec/logo/dyftec-horizontal-color.webp" alt="" width="168" height="42">
+  </a>
+  <nav class="bar__nav" id="menu" aria-label="Main">
+    <a href="dymap.html">dyMap</a>
+    <div class="nav-group"><a class="nav-group__top" href="sanidad.html">Sectors</a><div class="nav-sub"><a href="sanidad.html">Healthcare</a><a href="industria.html">Industry</a><a href="proyectos-fabricacion.html">Projects and manufacturing</a></div></div>
+    <a href="precios.html">Pricing</a>
+    <a href="nosotros.html">About us</a>
+    <a href="contacto.html" aria-current="page">Contact</a>
+    <span class="bar__sep" aria-hidden="true"></span>
+    <a class="bar__small" href="https://dyftec.com/intranet/" rel="noopener">Client access</a>
+    <a class="bar__small" href="../contacto.html" hreflang="es" lang="es" aria-label="Versión en español">ES</a>
+  </nav>
+  <a class="btn btn--primary bar__cta" href="contacto.html">Request a demo</a>
+  <button class="bar__toggle" type="button" aria-expanded="false" aria-controls="menu">
+    <span class="sr">Menu</span><span class="bar__burger" aria-hidden="true"></span>
+  </button>
+</header>
+
+<main id="contenido">
+
+<section class="hero hero--page" aria-labelledby="page-title">
+  <div class="hero__grid" aria-hidden="true"></div>
+  <div class="hero__inner hero__inner--page">
+    <div class="hero__text">
+      <p class="hero__kicker">Contact</p>
+      <h1 id="page-title" class="hero__title">Ask for a demo with equipment like yours.</h1>
+      <p class="hero__lead">Pick four things and the email writes itself. You send it from your own email app.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="demo" aria-labelledby="c-title">
+  <div class="wrap">
+    <h2 id="c-title" class="sr">Write to dyftec</h2>
+    <form class="mailer reveal" data-mailer>
+      <div class="mailer__steps">
+        <fieldset>
+          <legend>Where do you work?</legend>
+          <div class="chips">
+            <label><input type="radio" name="sector" value="a hospital or clinic" checked><span>Hospital or clinic</span></label>
+            <label><input type="radio" name="sector" value="a medical technology company"><span>Medical technology</span></label>
+            <label><input type="radio" name="sector" value="industry"><span>Industry</span></label>
+            <label><input type="radio" name="sector" value="projects and manufacturing"><span>Projects and manufacturing</span></label>
+            <label><input type="radio" name="sector" value="another sector"><span>Other</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Roughly how many devices do you maintain?</legend>
+          <div class="chips">
+            <label><input type="radio" name="equipos" value="fewer than 100"><span>Fewer than 100</span></label>
+            <label><input type="radio" name="equipos" value="between 100 and 500" checked><span>100 to 500</span></label>
+            <label><input type="radio" name="equipos" value="between 500 and 2,000"><span>500 to 2,000</span></label>
+            <label><input type="radio" name="equipos" value="more than 2,000"><span>More than 2,000</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>What worries you most? <small>You can pick several</small></legend>
+          <div class="chips">
+            <label><input type="checkbox" name="preocupa" value="preparing for audits"><span>Audits</span></label>
+            <label><input type="checkbox" name="preocupa" value="getting preventive maintenance done on time"><span>Preventive maintenance</span></label>
+            <label><input type="checkbox" name="preocupa" value="knowing where every device is"><span>Knowing where every device is</span></label>
+            <label><input type="checkbox" name="preocupa" value="connecting it to the HIS or ERP"><span>Connecting to the HIS or ERP</span></label>
+            <label><input type="checkbox" name="preocupa" value="the price"><span>The price</span></label>
+          </div>
+        </fieldset>
+        <div class="mailer__who">
+          <label>Your name<input name="nombre" autocomplete="name" placeholder="For example, Marta"></label>
+          <label>Organisation<input name="org" autocomplete="organization" placeholder="For example, … Hospital"></label>
+        </div>
+      </div>
+      <div class="mailer__preview">
+        <div class="mail" aria-label="Email preview">
+          <div class="mail__bar" aria-hidden="true"><i></i><i></i><i></i></div>
+          <p class="mail__row"><b>To</b> <span data-mail-to>comercial@dyftec.com</span></p>
+          <p class="mail__row"><b>Subject</b> <span data-mail-subject></span></p>
+          <div class="mail__body" data-mail-body></div>
+        </div>
+        <div class="mailer__actions">
+          <a class="btn btn--primary" data-mail-open href="mailto:comercial@dyftec.com">Open in my email</a>
+          <button class="btn btn--outline" type="button" data-mail-copy>Copy the text</button>
+        </div>
+        <p class="mailer__note" data-mail-msg role="status">This site stores nothing: the email goes out from your own email app.</p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="section section--paper" aria-labelledby="c-data">
+  <div class="wrap split">
+    <h2 id="c-data" class="h2 reveal">Other ways to get in touch.</h2>
+    <dl class="contact reveal">
+      <div><dt>Email</dt><dd><a href="mailto:comercial@dyftec.com">comercial@dyftec.com</a></dd></div>
+      <div><dt>Phone</dt><dd><a href="tel:+34985262001">+34 985 262 001</a></dd></div>
+      <div><dt>Address</dt><dd>Edificio Impulsa · Los Prados 166<br>33203 Gijón (Asturias, Spain)</dd></div>
+      <div><dt>Already a client?</dt><dd><a href="https://dyftec.com/intranet/" rel="noopener">Client access</a></dd></div>
+    </dl>
+  </div>
+</section>
+
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__top">
+      <img src="../dyftec/logo/dyftec-horizontal-blanco.webp" alt="dyftec" width="176" height="44">
+      <nav class="foot__nav" aria-label="Footer">
+        <a href="dymap.html">dyMap</a>
+        <a href="sanidad.html">Healthcare</a>
+        <a href="industria.html">Industry</a>
+        <a href="proyectos-fabricacion.html">Projects and manufacturing</a>
+        <a href="precios.html">Pricing</a>
+        <a href="nosotros.html">About us</a>
+        <a href="contacto.html">Contact</a>
+        <a href="https://dyftec.com/intranet/" rel="noopener">Client access</a>
+      </nav>
+      <address class="foot__contact">
+        Edificio Impulsa · Los Prados 166<br>33203 Gijón (Asturias, Spain)<br>
+        <a href="mailto:comercial@dyftec.com">comercial@dyftec.com</a> · <a href="tel:+34985262001">+34 985 262 001</a>
+      </address>
+    </div>
+    <div class="foot__fund">
+      <img src="../img/gijon-impulsa-gijon-futuro.webp" alt="Gijón Futuro 2024–2027 · Gijón Impulsa" width="400" height="166">
+      <p><b>Public co-funding.</b> dyftec’s participation in Hannover Messe 2026 to present dyMap in international markets has been co-funded by Gijón/Xixón City Council under the “Diversificación de Mercados 2026” call of Gijón Impulsa and the Gijón Futuro 2024–2027 Social Concertation Agreement.</p>
+    </div>
+    <div class="foot__legal">
+      <p>© 2026 dyftec S.L. · <a href="https://dyftec.com/legal-privacy.html" rel="noopener">Legal notice and privacy</a></p>
+      <p class="foot__proposal">Academic redesign proposal. Not dyftec’s official website.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="../main.js?v=4" defer></script>
+</body>
+</html>

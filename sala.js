@@ -2,6 +2,11 @@
 import { ASSETS, PATH, startRoom } from './escena-sala.js';
 
 const box = document.querySelector('[data-room]');
+const EN = document.documentElement.lang === 'en';
+const T = EN
+  ? { pick: 'Tap a device.', pickText: 'Each point in the room is a device with its own record. Drag to turn the room.', crit: 'Criticality', prev: 'Next preventive', maint: 'Maintenance', hist: 'History', docs: 'Documents' }
+  : { pick: 'Pulsa un equipo.', pickText: 'Cada punto de la sala es un equipo con su propia ficha. Arrastra para girar la sala.', crit: 'Criticidad', prev: 'Próximo preventivo', maint: 'Mantenimiento', hist: 'Historial', docs: 'Documentos' };
+
 if (box) {
   const card = box.querySelector('[data-room-card]');
   const list = box.querySelector('[data-room-list]');
@@ -55,8 +60,8 @@ if (box) {
     resetBtn.hidden = !id;
     card.textContent = '';
     if (!id) {
-      card.appendChild(el('p', 'card-empty__title', 'Pulsa un equipo.'));
-      card.appendChild(el('p', 'card-empty__text', 'Cada punto de la sala es un equipo con su propia ficha. Arrastra para girar la sala.'));
+      card.appendChild(el('p', 'card-empty__title', T.pick));
+      card.appendChild(el('p', 'card-empty__text', T.pickText));
       return;
     }
     const a = ASSETS.find(x => x.id === id);
@@ -73,19 +78,19 @@ if (box) {
     card.appendChild(tag);
 
     const facts = el('dl', 'facts');
-    [['Criticidad', a.crit], ['Próximo preventivo', a.prev], ['Mantenimiento', a.contract]].forEach(([k, v]) => {
+    [[T.crit, a.crit], [T.prev, a.prev], [T.maint, a.contract]].forEach(([k, v]) => {
       const d = el('div'); d.appendChild(el('dt', null, k)); d.appendChild(el('dd', null, v)); facts.appendChild(d);
     });
     card.appendChild(facts);
 
     const cols = el('div', 'card-cols');
     const h = el('div');
-    h.appendChild(el('h3', null, 'Historial'));
+    h.appendChild(el('h3', null, T.hist));
     const ul = el('ul');
     a.log.forEach(([d, t]) => { const li = el('li'); li.appendChild(el('time', null, d)); li.appendChild(document.createTextNode(t)); ul.appendChild(li); });
     h.appendChild(ul);
     const dd = el('div');
-    dd.appendChild(el('h3', null, 'Documentos'));
+    dd.appendChild(el('h3', null, T.docs));
     const ul2 = el('ul', 'docs');
     a.docs.forEach(x => ul2.appendChild(el('li', null, x)));
     dd.appendChild(ul2);

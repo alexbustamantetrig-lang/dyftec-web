@@ -4,7 +4,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from './vendor/OrbitControls.js';
 
-export const ASSETS = [
+const ASSETS_ES = [
   { id: 'cama', code: 'EM-0730', name: 'Cama de UCI', crit: 'Media', state: 'Operativo', prev: '19/02/2027', contract: 'Mantenimiento propio',
     docs: ['Manual de uso', 'Declaración de conformidad', 'Referencia UDI'],
     log: [['19/08/2026', 'Preventivo semestral. Frenos y barandillas revisados.'], ['02/05/2026', 'Correctivo: motor de elevación. 3 h.']] },
@@ -24,7 +24,24 @@ export const ASSETS = [
     docs: ['Manual de uso'],
     log: [['30/10/2026', 'Preventivo anual. Brazo articulado ajustado.']] }
 ];
-export const PATH = ['Hospital de ejemplo', 'Edificio B', 'Planta 2', 'UCI · Box 7'];
+const PATH_ES = ['Hospital de ejemplo', 'Edificio B', 'Planta 2', 'UCI · Box 7'];
+
+// Versión en inglés de los mismos datos de ejemplo
+const EN_TEXT = {
+  cama: ['ICU bed', 'Medium', 'In service', 'In-house maintenance', ['User manual', 'Declaration of conformity', 'UDI reference'], ['Six-monthly preventive. Brakes and side rails checked.', 'Corrective: lift motor. 3 h.']],
+  monitor: ['Vital signs monitor', 'High', 'In service', 'In-house maintenance', ['User manual', 'Electrical safety certificate'], ['Six-monthly preventive. Alarms verified.', 'Corrective: SpO₂ sensor replaced.']],
+  respirador: ['Ventilator', 'High', 'In service', 'External maintenance', ['User manual', 'Calibration certificate', 'UDI reference', 'Maintenance contract'], ['Quarterly preventive. Flow sensors verified.', 'Corrective: pressure alarm. 1 h.', 'Quarterly preventive.']],
+  bomba: ['Infusion pump', 'Medium', 'Check due', 'In-house maintenance', ['User manual', 'UDI reference'], ['Six-monthly preventive.', 'Corrective: battery replaced.']],
+  desfibrilador: ['Defibrillator', 'High', 'In service', 'External maintenance', ['User manual', 'Verification certificate', 'Pad and battery expiry dates'], ['Quarterly preventive. Battery at 96%.', 'Quarterly preventive.']],
+  lampara: ['Examination lamp', 'Low', 'In service', 'In-house maintenance', ['User manual'], ['Annual preventive. Articulated arm adjusted.']]
+};
+const ASSETS_EN = ASSETS_ES.map(a => {
+  const [name, crit, state, contract, docs, logs] = EN_TEXT[a.id];
+  return { ...a, name, crit, state, contract, docs, log: a.log.map(([d], i) => [d, logs[i]]) };
+});
+const EN = document.documentElement.lang === 'en';
+export const ASSETS = EN ? ASSETS_EN : ASSETS_ES;
+export const PATH = EN ? ['Sample hospital', 'Building B', 'Floor 2', 'ICU · Bay 7'] : PATH_ES;
 
 export function startRoom(stage, onSelect) {
   const canvas = stage.querySelector('canvas');

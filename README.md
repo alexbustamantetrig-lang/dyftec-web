@@ -3,8 +3,11 @@
 Propuesta académica de rediseño de la web de dyftec S.L. con su marca nueva. **No es la web oficial** y no se publica en dyftec.com.
 La página lleva `noindex` para que no salga en Google.
 
-## Páginas (español)
-- `index.html`: Inicio (portada con el hospital en 3D, «con Excel / con dyMap», cómo lo ordena dyMap, sala de UCI en 3D, sectores, quién decide, cómo trabajamos y demo por correo).
+## Páginas
+Español en la raíz e inglés en `en/` (mismos nombres de archivo). El botón EN/ES de la cabecera lleva a la misma página en el otro idioma.
+
+### Español
+- `index.html`: Inicio (portada con el hospital en 3D que enseña en 5 pasos cómo se llega a un equipo, «con Excel / con dyMap», cómo lo ordena dyMap, sala de UCI en 3D, sectores, quién decide, cómo trabajamos y demo por correo).
 - `dymap.html`: plataforma, capacidades, cumplimiento y ficha técnica para el responsable TIC.
 - `sanidad.html`, `industria.html`, `proyectos-fabricacion.html`: sectores.
 - `precios.html`: planes, calculadora, comparativa y preguntas frecuentes.
@@ -35,21 +38,23 @@ y abre http://localhost:5490
 - La sala y sus equipos usan **datos inventados** y lo dicen en pantalla. No es una captura de dyMap.
 - La demo **no envía nada**: arma el correo y lo abre en el programa de correo de quien visita (`mailto:`), o copia el texto.
 - La calculadora usa la tarifa publicada en dyftec.com y lo marca como estimación sin impuestos.
-- Lo que está en amarillo en la página es `[POR CONFIRMAR]`.
+- En la web no aparece ningún dato sin confirmar: lo que no publica dyftec se ha quitado. Teléfono y dirección completa salen del Manual de Identidad de dyftec.
+- Los textos en inglés siguen los nombres de la web actual de dyftec en inglés (Workshop, Business, Group; *concurrent users*, *created users*).
 
-## [POR CONFIRMAR] con dyftec
-1. Teléfono (+34 985 262 001 según el Manual) y dirección completa (Edificio Impulsa, 33203).
-2. Despliegue en la nube o en servidores propios, y cumplimiento de ENS y RGPD.
+## Pendiente de confirmar con dyftec (no sale en la web)
+1. Que el teléfono (+34 985 262 001) y la dirección del Manual siguen vigentes.
+2. Nube o servidores propios, y cumplimiento de ENS y RGPD (se quitó de la ficha técnica).
 3. Tiempo de respuesta a una solicitud de demo.
-4. Certificaciones (Velneo, IT Specialist – Cybersecurity): vigencia y titular.
-5. Si se puede contar el piloto con un hospital público (sin nombrarlo).
-6. Nombre exacto del reconocimiento de 2020 del Cluster TIC Asturias.
-7. Capturas reales de dyMap y logo en SVG o AI.
-8. Preguntas frecuentes de Precios: permanencia, coste de implantación y formación, migración desde Excel.
-9. Personas, cargos y fotos del equipo para Nosotros.
-10. Si *facility management* entra como sector.
-11. Cómo se amplían los usuarios creados (topes de 9, 18 y 54) al añadir usuarios.
-12. Si dyftec quiere atender por WhatsApp, y con qué número.
+4. Cómo y en cuánto tiempo se migra desde Excel.
+5. Permanencia y coste de implantación y formación (se quitaron esas preguntas frecuentes).
+6. Si se puede contar el piloto con un hospital público.
+7. Certificaciones (Velneo, IT Specialist – Cybersecurity).
+8. Nombre exacto del reconocimiento de 2020 del Cluster TIC Asturias.
+9. Capturas reales de dyMap y logo en SVG o AI.
+10. Personas del equipo (la sección «El equipo» se quitó hasta tenerlas).
+11. Si *facility management* entra como sector.
+12. Cómo se amplían los usuarios creados.
+13. Si dyftec quiere atender por WhatsApp.
 
-## Siguiente fase
-Versión en inglés.
+## Cómo se genera
+Las páginas interiores y la carpeta `en/` se generaron con dos scripts de apoyo a partir de `index.html`. Si se cambia un texto en español, hay que cambiarlo también en `en/`.

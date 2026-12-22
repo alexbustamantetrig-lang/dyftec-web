@@ -1,6 +1,7 @@
 /* dyftec · comportamiento común de las páginas */
 (function () {
   'use strict';
+  var EN = document.documentElement.lang === 'en';
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
@@ -106,7 +107,7 @@
 
     function joinList(a) {
       if (a.length < 2) return a.join('');
-      return a.slice(0, -1).join(', ') + ' y ' + a[a.length - 1];
+      return a.slice(0, -1).join(', ') + (EN ? ' and ' : ' y ') + a[a.length - 1];
     }
     function build() {
       var f = new FormData(form);
@@ -116,12 +117,22 @@
       var equipos = f.get('equipos');
       var pre = f.getAll('preocupa');
 
-      subject = 'Demo de dyMap' + (org ? ' · ' + org : '');
-      var lines = ['Hola:', ''];
-      var yo = nombre ? 'Soy ' + nombre + (org ? ', de ' + org : '') + '. ' : (org ? 'Os escribo de ' + org + '. ' : '');
-      lines.push(yo + 'Trabajamos en ' + sector + ' y mantenemos ' + equipos + ' equipos, más o menos.');
-      if (pre.length) lines.push('Lo que más nos preocupa es ' + joinList(pre) + '.');
-      lines.push('', 'Me gustaría ver una demo de dyMap con casos parecidos a los nuestros. ¿Qué día os vendría bien?', '', 'Gracias,', nombre || '');
+      var lines;
+      if (EN) {
+        subject = 'dyMap demo' + (org ? ' · ' + org : '');
+        lines = ['Hello,', ''];
+        var me = nombre ? 'I’m ' + nombre + (org ? ', from ' + org : '') + '. ' : (org ? 'I’m writing from ' + org + '. ' : '');
+        lines.push(me + 'We work in ' + sector + ' and maintain ' + equipos + ' devices, roughly.');
+        if (pre.length) lines.push('What worries us most is ' + joinList(pre) + '.');
+        lines.push('', 'I’d like to see a dyMap demo with cases similar to ours. Which day would suit you?', '', 'Thanks,', nombre || '');
+      } else {
+        subject = 'Demo de dyMap' + (org ? ' · ' + org : '');
+        lines = ['Hola:', ''];
+        var yo = nombre ? 'Soy ' + nombre + (org ? ', de ' + org : '') + '. ' : (org ? 'Os escribo de ' + org + '. ' : '');
+        lines.push(yo + 'Trabajamos en ' + sector + ' y mantenemos ' + equipos + ' equipos, más o menos.');
+        if (pre.length) lines.push('Lo que más nos preocupa es ' + joinList(pre) + '.');
+        lines.push('', 'Me gustaría ver una demo de dyMap con casos parecidos a los nuestros. ¿Qué día os vendría bien?', '', 'Gracias,', nombre || '');
+      }
       text = lines.join('\n').trim();
 
       subj.textContent = subject;
@@ -132,8 +143,9 @@
     form.addEventListener('change', build);
     form.addEventListener('submit', function (e) { e.preventDefault(); });
     copy.addEventListener('click', function () {
-      var done = function () { msg.textContent = 'Texto copiado. Pégalo en un correo a ' + TO + '.'; };
-      if (navigator.clipboard) navigator.clipboard.writeText('Para: ' + TO + '\nAsunto: ' + subject + '\n\n' + text).then(done, function () { msg.textContent = 'No se ha podido copiar. Selecciona el texto y cópialo a mano.'; });
+      var done = function () { msg.textContent = EN ? 'Text copied. Paste it into an email to ' + TO + '.' : 'Texto copiado. Pégalo en un correo a ' + TO + '.'; };
+      var fail = function () { msg.textContent = EN ? 'Could not copy. Select the text and copy it by hand.' : 'No se ha podido copiar. Selecciona el texto y cópialo a mano.'; };
+      if (navigator.clipboard) navigator.clipboard.writeText((EN ? 'To: ' : 'Para: ') + TO + (EN ? '\nSubject: ' : '\nAsunto: ') + subject + '\n\n' + text).then(done, fail); else fail();
     });
     build();
   });
@@ -147,24 +159,43 @@
     var priceEl = $('[data-calc-price]', calc);
     var linesEl = $('[data-calc-lines]', calc);
     var altEl = $('[data-calc-alt]', calc);
-    var eur = function (n) { return n.toLocaleString('es-ES') + ' €'; };
+    var eur = function (n) { return EN ? '€' + n.toLocaleString('en-GB') : n.toLocaleString('es-ES') + ' €'; };
+    var L = EN ? {
+      taller: 'Workshop plan', more: function (n, p) { return n + ' more concurrent user' + (n > 1 ? 's' : '') + ' (' + eur(p) + ' each)'; },
+      mov: 'Mobility', inf: 'Report designer', idi: 'Multi-language', con: 'Accounting (Spain)',
+      empresa: 'Business plan (mobility and reports included)', names: { Taller: 'Workshop', Empresa: 'Business', Grupo: 'Group' },
+      grupo1: 'Several companies: Group plan only', grupo2: 'Includes 18 concurrent users, multi-company, multi-language and accounting',
+      grupoAlt: 'The Group price is worked out with dyftec.', tailored: 'Tailored', month: '/month',
+      withE: function (v) { return 'With Business it would be ' + v + ' a month, with mobility and reports included.'; },
+      withT: function (v) { return 'With Workshop it would be ' + v + ' a month.'; },
+      oneTrade: 'Workshop only allows one trade and one warehouse.', over18: ' With more than 18 people at once, ask about the Group plan too.'
+    } : {
+      taller: 'Plan Taller', more: function (n, p) { return n + ' usuario' + (n > 1 ? 's' : '') + ' más a la vez (' + eur(p) + ' cada uno)'; },
+      mov: 'Movilidad', inf: 'Personalizador de informes', idi: 'Multi-idioma', con: 'Contabilidad (España)',
+      empresa: 'Plan Empresa (movilidad e informes incluidos)', names: { Taller: 'Taller', Empresa: 'Empresa', Grupo: 'Grupo' },
+      grupo1: 'Varias empresas: solo en el plan Grupo', grupo2: 'Incluye 18 usuarios a la vez, multiempresa, multi-idioma y contabilidad',
+      grupoAlt: 'El precio de Grupo se calcula con dyftec.', tailored: 'A medida', month: '/mes',
+      withE: function (v) { return 'Con Empresa serían ' + v + ' al mes, con movilidad e informes incluidos.'; },
+      withT: function (v) { return 'Con Taller serían ' + v + ' al mes.'; },
+      oneTrade: 'Taller solo admite un oficio y un almacén.', over18: ' Con más de 18 personas a la vez, pregunta también por el plan Grupo.'
+    };
 
     function taller(u, o) {
       if (o.oficios || o.empresas) return null;
-      var l = [['Plan Taller', 49]];
-      if (u > 3) l.push([(u - 3) + ' usuario' + (u - 3 > 1 ? 's' : '') + ' más a la vez (5 € cada uno)', (u - 3) * 5]);
-      if (o.movilidad) l.push(['Movilidad', 30]);
-      if (o.informes) l.push(['Personalizador de informes', 50]);
-      if (o.idiomas) l.push(['Multi-idioma', 30]);
-      if (o.contabilidad) l.push(['Contabilidad (España)', 30]);
+      var l = [[L.taller, 49]];
+      if (u > 3) l.push([L.more(u - 3, 5), (u - 3) * 5]);
+      if (o.movilidad) l.push([L.mov, 30]);
+      if (o.informes) l.push([L.inf, 50]);
+      if (o.idiomas) l.push([L.idi, 30]);
+      if (o.contabilidad) l.push([L.con, 30]);
       return l;
     }
     function empresa(u, o) {
       if (o.empresas) return null;
-      var l = [['Plan Empresa (movilidad e informes incluidos)', 249]];
-      if (u > 6) l.push([(u - 6) + ' usuario' + (u - 6 > 1 ? 's' : '') + ' más a la vez (10 € cada uno)', (u - 6) * 10]);
-      if (o.idiomas) l.push(['Multi-idioma', 30]);
-      if (o.contabilidad) l.push(['Contabilidad (España)', 30]);
+      var l = [[L.empresa, 249]];
+      if (u > 6) l.push([L.more(u - 6, 10), (u - 6) * 10]);
+      if (o.idiomas) l.push([L.idi, 30]);
+      if (o.contabilidad) l.push([L.con, 30]);
       return l;
     }
     var sum = function (l) { return l.reduce(function (a, x) { return a + x[1]; }, 0); };
@@ -178,18 +209,18 @@
       var best, name, other = '';
       if (o.empresas) {
         name = 'Grupo';
-        priceEl.innerHTML = 'A medida';
-        linesEl.innerHTML = '<li><span>Varias empresas: solo en el plan Grupo</span></li><li><span>Incluye 18 usuarios a la vez, multiempresa, multi-idioma y contabilidad</span></li>';
-        altEl.textContent = 'El precio de Grupo se calcula con dyftec.';
+        priceEl.innerHTML = L.tailored;
+        linesEl.innerHTML = '<li><span>' + L.grupo1 + '</span></li><li><span>' + L.grupo2 + '</span></li>';
+        altEl.textContent = L.grupoAlt;
       } else {
-        if (t && sum(t) <= sum(e)) { best = t; name = 'Taller'; if (e) other = 'Con Empresa serían ' + eur(sum(e)) + ' al mes, con movilidad e informes incluidos.'; }
-        else { best = e; name = 'Empresa'; if (t) other = 'Con Taller serían ' + eur(sum(t)) + ' al mes.'; else if (o.oficios) other = 'Taller solo admite un oficio y un almacén.'; }
-        priceEl.innerHTML = eur(sum(best)) + '<small>/mes</small>';
+        if (t && sum(t) <= sum(e)) { best = t; name = 'Taller'; if (e) other = L.withE(eur(sum(e))); }
+        else { best = e; name = 'Empresa'; if (t) other = L.withT(eur(sum(t))); else if (o.oficios) other = L.oneTrade; }
+        priceEl.innerHTML = eur(sum(best)) + '<small>' + L.month + '</small>';
         linesEl.innerHTML = best.map(function (x) { return '<li><span>' + x[0] + '</span><b>' + eur(x[1]) + '</b></li>'; }).join('');
-        if (u > 18) other += ' Con más de 18 personas a la vez, pregunta también por el plan Grupo.';
+        if (u > 18) other += L.over18;
         altEl.textContent = other.trim();
       }
-      planEl.textContent = name;
+      planEl.textContent = L.names[name];
       users.style.setProperty('--p', ((u - 1) / 24 * 100) + '%');
     }
     calc.addEventListener('input', update);
