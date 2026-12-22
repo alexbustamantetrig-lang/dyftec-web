@@ -38,13 +38,20 @@ function start(stage) {
   scene.add(building);
 
   // ---------- Plantas ----------
+  // Cada planta es un plano: pasillo central y 8 salas (4 a cada lado).
+  // En cada sala, los equipos van en una cuadrícula de 2 × 2 huecos.
   const W = 6, D = 4, FLOORS = 4, TARGET_FLOOR = 1;
+  const XS = [-2.9, -1.45, 0, 1.45, 2.9];          // tabiques entre salas
+  const CORR = 0.3;                                  // medio ancho del pasillo
+  const ROOM_Z = [[CORR, 1.9], [-1.9, -CORR]];       // salas norte y sur
+  const TARGET_ROOM = { x: 2.175, z: 1.1 };          // UCI · Box 7: norte, la última
+  const TARGET_SLOT = { x: 2.175 + 0.32, z: 1.1 - 0.34 };
   const slabs = [];
-  const rnd = mulberry(7);
+  const rnd = mulberry(11);
   const slabGeo = new THREE.BoxGeometry(W, 0.1, D);
   const edgeGeo = new THREE.EdgesGeometry(slabGeo);
-  const dotGeo = new THREE.SphereGeometry(0.055, 12, 12);
-  const walls = [[0, -0.6, W - 0.4, 0.04], [-1.2, 0.7, 0.04, 2.6], [0.9, 0.7, 0.04, 2.6], [-1.9, -1.3, 0.04, 1.4], [1.6, -1.3, 0.04, 1.4]];
+  const devGeo = new THREE.BoxGeometry(0.16, 0.1, 0.16);
+  const H = 0.22;
 
   for (let i = 0; i < FLOORS; i++) {
     const f = new THREE.Group();
@@ -52,20 +59,36 @@ function start(stage) {
     f.add(new THREE.Mesh(slabGeo, mat));
     const edgeMat = new THREE.LineBasicMaterial({ color: BRAND[i], transparent: true, opacity: 0.9 });
     f.add(new THREE.LineSegments(edgeGeo, edgeMat));
-    const wallMat = new THREE.MeshStandardMaterial({ color: 0x8fb4e8, transparent: true, opacity: 0.18, depthWrite: false });
-    walls.forEach(([x, z, w, d]) => {
-      const m = new THREE.Mesh(new THREE.BoxGeometry(w, 0.28, d), wallMat);
-      m.position.set(x, 0.19, z);
+
+    // Tabiques: dos muros largos a lo largo del pasillo y los cortes entre salas
+    const wallMat = new THREE.MeshStandardMaterial({ color: 0x8fb4e8, transparent: true, opacity: 0.22, depthWrite: false });
+    const wall = (x, z, w, d) => {
+      const m = new THREE.Mesh(new THREE.BoxGeometry(w, H, d), wallMat);
+      m.position.set(x, 0.05 + H / 2, z);
       f.add(m);
-    });
-    const dotMat = new THREE.MeshStandardMaterial({ color: 0xe9ecf5, emissive: 0x2ec0c9, emissiveIntensity: 0.35, transparent: true, opacity: 1 });
-    for (let k = 0; k < 14; k++) {
-      const d = new THREE.Mesh(dotGeo, dotMat);
-      d.position.set((rnd() - 0.5) * (W - 0.8), 0.12, (rnd() - 0.5) * (D - 0.8));
-      if (i === TARGET_FLOOR && d.position.x > 0.8 && d.position.z > -0.7) d.position.x -= 2.2; // la sala destacada queda limpia
-      f.add(d);
+    };
+    wall(0, CORR, 5.8, 0.03);
+    wall(0, -CORR, 5.8, 0.03);
+    XS.slice(1, -1).forEach(x => { wall(x, (CORR + 1.9) / 2, 0.03, 1.9 - CORR); wall(x, -(CORR + 1.9) / 2, 0.03, 1.9 - CORR); });
+
+    // Equipos en cuadrícula
+    const devMat = new THREE.MeshStandardMaterial({ color: 0xe9ecf5, emissive: 0x2ec0c9, emissiveIntensity: 0.3, transparent: true, opacity: 1 });
+    const warnMat = new THREE.MeshStandardMaterial({ color: 0xfde68a, emissive: 0xfbbf24, emissiveIntensity: 0.5, transparent: true, opacity: 1 });
+    for (let r = 0; r < 4; r++) {
+      ROOM_Z.forEach(([z0, z1]) => {
+        const cx = (XS[r] + XS[r + 1]) / 2, cz = (z0 + z1) / 2;
+        [[-0.32, -0.34], [0.32, -0.34], [-0.32, 0.34], [0.32, 0.34]].forEach(([dx, dz]) => {
+          const isTarget = i === TARGET_FLOOR && Math.abs(cx + dx - TARGET_SLOT.x) < 0.01 && Math.abs(cz + dz - TARGET_SLOT.z) < 0.01;
+          if (isTarget) return;                       // ese hueco es el respirador
+          const v = rnd();
+          if (v < 0.22) return;                       // hueco vacío
+          const d = new THREE.Mesh(devGeo, v > 0.95 ? warnMat : devMat);
+          d.position.set(cx + dx, 0.1, cz + dz);
+          f.add(d);
+        });
+      });
     }
-    f.userData = { mat, edgeMat, wallMat, dotMat };
+    f.userData = { mat, edgeMat, wallMat, dotMat: devMat, warnMat };
     slabs.push(f);
     building.add(f);
   }
@@ -77,8 +100,8 @@ function start(stage) {
 
   // Sala destacada (UCI · Box 7) en la planta 2
   const roomMat = new THREE.MeshBasicMaterial({ color: 0x2ec0c9, transparent: true, opacity: 0, depthWrite: false });
-  const room = new THREE.Mesh(new THREE.BoxGeometry(1.86, 0.3, 2.46), roomMat);
-  room.position.set(1.85, 0.2, 0.68);
+  const room = new THREE.Mesh(new THREE.BoxGeometry(1.41, 0.3, 1.56), roomMat);
+  room.position.set(TARGET_ROOM.x, 0.2, TARGET_ROOM.z);
   slabs[TARGET_FLOOR].add(room);
   const roomEdgeMat = new THREE.LineBasicMaterial({ color: 0x2ec0c9, transparent: true, opacity: 0 });
   const roomEdge = new THREE.LineSegments(new THREE.EdgesGeometry(room.geometry), roomEdgeMat);
@@ -88,7 +111,7 @@ function start(stage) {
   // Equipo (respirador)
   const target = new THREE.Group();
   const coreMat = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0x2ec0c9, emissiveIntensity: 1.4, transparent: true, opacity: 0 });
-  const core = new THREE.Mesh(new THREE.SphereGeometry(0.13, 24, 24), coreMat);
+  const core = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.14, 0.2), coreMat);
   const haloMat = new THREE.MeshBasicMaterial({ color: 0x2ec0c9, transparent: true, opacity: 0, side: THREE.DoubleSide });
   const halo = new THREE.Mesh(new THREE.RingGeometry(0.2, 0.26, 40), haloMat);
   halo.rotation.x = -Math.PI / 2;
@@ -96,22 +119,30 @@ function start(stage) {
   const beam = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 1.2, 8), beamMat);
   beam.position.y = 0.6;
   target.add(core, halo, beam);
-  target.position.set(1.9, 0.2, 0.9);
+  target.position.set(TARGET_SLOT.x, 0.12, TARGET_SLOT.z);
   slabs[TARGET_FLOOR].add(target);
 
-  // ---------- Pasos ----------
-  // gap: separación entre plantas · zoom: 0 = vista general, 1 = cerca del equipo
-  const STEPS = [
-    { gap: 0.42, zoom: 0,    hold: 2600 },
-    { gap: 1.35, zoom: 0,    hold: 2600 },
-    { gap: 1.35, zoom: 0.35, hold: 2600 },
-    { gap: 1.35, zoom: 0.7,  hold: 2600 },
-    { gap: 1.35, zoom: 1,    hold: 5200 }
+  // ---------- Recorrido con el scroll ----------
+  // Al bajar, el scroll avanza un "tiempo" f de 0 a 4. Cada paso tiene una meseta
+  // (la escena se queda quieta un momento para leer) y luego pasa al siguiente.
+  // shift: desplaza el edificio a un lado mientras se lee el titular (paso 1).
+  const TARGETS = [
+    { gap: 0.42, zoom: 0,    shell: 1, others: 1,    room: 0, eq: 0,    shift: 1 },
+    { gap: 1.35, zoom: 0,    shell: 0, others: 1,    room: 0, eq: 0,    shift: 0 },
+    { gap: 1.35, zoom: 0.35, shell: 0, others: 0.18, room: 0, eq: 0,    shift: 0 },
+    { gap: 1.35, zoom: 0.7,  shell: 0, others: 0.18, room: 1, eq: 0.35, shift: 0 },
+    { gap: 1.35, zoom: 1,    shell: 0, others: 0.18, room: 1, eq: 1,    shift: 0 }
   ];
-  const s = { gap: 0.42, zoom: 0, shell: 1, others: 1, room: 0, eq: 0 };
-  let step = 0, timer = null, paused = false;
+  const s = { ...TARGETS[0] };
+  const goal = { ...TARGETS[0] };
+  const tour = stage.closest('[data-tour]');
+  const pin = tour ? tour.querySelector('.hero__pin') : null;
+  const LEN = 4.6;                       // 4 pasos y un poco de margen al final
+  const smooth = x => x * x * (3 - 2 * x);
+  let step = -1, f = 0;
 
-  function goTo(n, user) {
+  function setStep(n) {
+    if (n === step) return;
     step = n;
     stepBtns.forEach((b, i) => {
       b.setAttribute('aria-current', i === n ? 'step' : 'false');
@@ -119,20 +150,33 @@ function start(stage) {
     });
     labels.forEach(el => el.classList.toggle('is-on', +el.dataset.step === n));
     if (card) card.classList.toggle('is-on', n === 4);
-    if (stepsBox) {
-      stepsBox.style.setProperty('--hold', STEPS[n].hold + 'ms');
-      stepsBox.classList.remove('is-running'); void stepsBox.offsetWidth;
-      if (!paused && !reduce) stepsBox.classList.add('is-running');
-    }
-    clearTimeout(timer);
-    if (!reduce && !paused) timer = setTimeout(() => goTo((step + 1) % STEPS.length), STEPS[n].hold);
-    if (user) wake();
+    if (pin) pin.dataset.step = n;
   }
+
+  function readScroll() {
+    let p = 1;
+    if (tour) {
+      const range = tour.offsetHeight - innerHeight;
+      p = range > 0 ? Math.min(1, Math.max(0, -tour.getBoundingClientRect().top / range)) : 1;
+    }
+    f = Math.min(4, p * LEN);
+    const i = Math.min(3, Math.floor(f));
+    const local = f >= 4 ? 1 : smooth(Math.min(1, Math.max(0, (f - i - 0.25) / 0.6)));
+    const A = TARGETS[i], B = TARGETS[i + 1];
+    for (const key in A) goal[key] = A[key] + (B[key] - A[key]) * local;
+    setStep(f >= 4 ? 4 : (local > 0.5 ? i + 1 : i));
+    if (stepsBox) stepsBox.style.setProperty('--p', (f / 4).toFixed(3));
+    wake();
+  }
+  addEventListener('scroll', readScroll, { passive: true });
+
+  // Los botones de pasos llevan el scroll a la meseta de cada paso
   stepBtns.forEach((b, i) => b.addEventListener('click', () => {
-    // Si alguien elige un paso, la secuencia espera un rato antes de seguir
-    paused = true; goTo(i, true);
-    clearTimeout(timer);
-    timer = setTimeout(() => { paused = false; goTo((step + 1) % STEPS.length); }, 9000);
+    if (!tour) return;
+    const range = tour.offsetHeight - innerHeight;
+    const top = tour.getBoundingClientRect().top + scrollY;
+    const fi = i === 0 ? 0 : Math.min(4, i + 0.05);
+    scrollTo({ top: top + (fi / LEN) * range + 1, behavior: reduce ? 'auto' : 'smooth' });
   }));
 
   // ---------- Interacción ----------
@@ -152,12 +196,13 @@ function start(stage) {
     if (ray.intersectObject(core, false).length) document.getElementById('sala')?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
   });
 
-  let narrow = false;
+  let narrow = false, vw = 1, vh = 1;
   function resize() {
     const r = stage.getBoundingClientRect();
-    renderer.setSize(r.width, r.height, false);
-    camera.aspect = r.width / r.height;
-    narrow = r.width < 560;
+    vw = r.width; vh = r.height;
+    renderer.setSize(vw, vh, false);
+    camera.aspect = vw / vh;
+    narrow = vw < 760;
     camera.updateProjectionMatrix();
     wake();
   }
@@ -169,8 +214,8 @@ function start(stage) {
     hospital: () => tmp.set(-W / 2, (FLOORS - 1) * s.gap + 0.5, D / 2),
     edificio: () => tmp.set(-W / 2, (FLOORS - 1) * s.gap + 0.2, D / 2),
     planta: () => tmp.set(-W / 2, TARGET_FLOOR * s.gap + 0.1, D / 2),
-    sala: () => tmp.set(0.92, TARGET_FLOOR * s.gap + 0.4, 1.9),
-    equipo: () => tmp.set(1.9, TARGET_FLOOR * s.gap + 1.25, 0.9)
+    sala: () => tmp.set(1.45, TARGET_FLOOR * s.gap + 0.4, 1.9),
+    equipo: () => tmp.set(TARGET_SLOT.x, TARGET_FLOOR * s.gap + 1.25, TARGET_SLOT.z)
   };
 
   const clock = new THREE.Clock();
@@ -185,14 +230,8 @@ function start(stage) {
 
   function frame(snap) {
     const t = clock.getElapsedTime();
-    const k = snap ? 1 : 0.06;
-    const st = STEPS[step];
-    s.gap = ease(s.gap, st.gap, k);
-    s.zoom = ease(s.zoom, st.zoom, k * 0.8);
-    s.shell = ease(s.shell, step === 0 ? 1 : 0, k);
-    s.others = ease(s.others, step >= 2 ? 0.18 : 1, k);
-    s.room = ease(s.room, step >= 3 ? 1 : 0, k);
-    s.eq = ease(s.eq, step >= 4 ? 1 : (step === 3 ? 0.35 : 0), k);
+    const k = snap ? 1 : 0.12;
+    for (const key in goal) s[key] = ease(s[key], goal[key], k);
 
     slabs.forEach((f, i) => {
       f.position.y = i * s.gap;
@@ -201,6 +240,7 @@ function start(stage) {
       f.userData.edgeMat.opacity = 0.9 * a;
       f.userData.wallMat.opacity = 0.18 * a;
       f.userData.dotMat.opacity = a;
+      f.userData.warnMat.opacity = a;
     });
     slabs[TARGET_FLOOR].userData.edgeMat.color.setHex(step >= 2 ? 0x2ec0c9 : BRAND[TARGET_FLOOR]);
     shell.scale.y = (FLOORS - 1) * s.gap + 0.5;
@@ -211,7 +251,7 @@ function start(stage) {
 
     const pulse = reduce ? 0 : (t * 0.8) % 1;
     coreMat.opacity = s.eq;
-    core.scale.setScalar(1 + (reduce ? 0 : Math.sin(t * 3) * 0.12));
+    core.scale.setScalar(1 + (reduce ? 0 : Math.sin(t * 3) * 0.08));
     halo.scale.setScalar(1 + pulse * 1.6);
     haloMat.opacity = 0.8 * (1 - pulse) * s.eq;
     beamMat.opacity = step >= 4 ? s.eq : 0;
@@ -233,6 +273,9 @@ function start(stage) {
     camera.position.lerpVectors(wide, near, s.zoom);
     look.lerpVectors(lookWide, tgt, s.zoom);
     camera.lookAt(look);
+    // Mientras se lee el titular, el edificio se aparta: a la derecha en escritorio, abajo en móvil
+    if (narrow) camera.setViewOffset(vw, vh, 0, -vh * (0.12 + 0.1 * s.shift), vw, vh);
+    else camera.setViewOffset(vw, vh, -vw * 0.2 * s.shift, 0, vw, vh);
 
     renderer.render(scene, camera);
 
@@ -267,7 +310,7 @@ function start(stage) {
   }
 
   resize();
-  goTo(reduce ? 4 : 0);
+  readScroll();
   frame(true);
   stage.classList.add('is-ready');
   wake();

@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="dyftec/tokens.css">
-<link rel="stylesheet" href="styles.css?v=4">
+<link rel="stylesheet" href="styles.css?v=7">
 <script>document.documentElement.classList.add('js')</script>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 </head>
@@ -45,44 +45,54 @@
 <main id="contenido">
 
 <!-- ---------- 1. Portada: el hospital despiezado ---------- -->
-<section class="hero hero--home" aria-labelledby="hero-title">
-  <div class="hero__grid" aria-hidden="true"></div>
-  <div class="hero__inner">
-    <div class="hero__text">
-      <p class="hero__kicker">Software de gestión de activos y mantenimiento</p>
-      <h1 id="hero-title" class="hero__title">Dar estructura a lo que mantiene todo en marcha.</h1>
-      <p class="hero__lead">dyMap guarda en un solo sitio dónde está cada equipo, qué mantenimiento lleva y qué documentos tiene. Para hospitales, industria y proyectos.</p>
-      <div class="hero__actions">
-        <a class="btn btn--light" href="#demo">Solicitar demo</a>
-        <a class="btn btn--ghost" href="#sala">Entrar en la sala de ejemplo</a>
+<section class="hero hero--home" data-tour aria-labelledby="hero-title">
+  <div class="hero__pin" data-step="0">
+    <div class="hero__grid" aria-hidden="true"></div>
+    <div class="hero-scene" data-hero-scene>
+      <canvas aria-hidden="true"></canvas>
+      <span class="hero-label" data-at="hospital" data-step="0">Un hospital de ejemplo</span>
+      <span class="hero-label" data-at="edificio" data-step="1">Edificio B</span>
+      <span class="hero-label" data-at="planta" data-step="2">Planta 2</span>
+      <span class="hero-label" data-at="sala" data-step="3">UCI, box 7</span>
+      <a class="hero-card" data-hero-card href="#sala">
+        <span class="hero-card__in">
+          <span class="hero-card__code">EM-0733</span>
+          <span class="hero-card__name">Respirador</span>
+          <span class="hero-card__meta">Operativo. Próximo preventivo: 08/01/2027</span>
+          <span class="hero-card__go">Verlo en la sala de ejemplo</span>
+        </span>
+      </a>
+      <img class="hero-fallback" src="img/dyftec-isotipo-color-1040.webp" alt="" width="520" height="321">
+    </div>
+
+    <div class="hero__inner">
+      <div class="hero__text">
+        <h1 id="hero-title" class="hero__title">Dar estructura a lo que mantiene todo en marcha.</h1>
+        <p class="hero__lead">Software de gestión de activos y mantenimiento. dyMap guarda en un solo sitio dónde está cada equipo, qué mantenimiento lleva y qué documentos tiene.</p>
+        <div class="hero__actions">
+          <a class="btn btn--light" href="#demo">Solicitar demo</a>
+          <a class="btn btn--ghost" href="#sala">Entrar en la sala de ejemplo</a>
+        </div>
       </div>
     </div>
-  </div>
-  <div class="hero-scene" data-hero-scene>
-    <canvas aria-hidden="true"></canvas>
-    <span class="hero-label" data-at="hospital" data-step="0">Un hospital de ejemplo</span>
-    <span class="hero-label" data-at="edificio" data-step="1">Edificio B, abierto por plantas</span>
-    <span class="hero-label" data-at="planta" data-step="2">Planta 2</span>
-    <span class="hero-label" data-at="sala" data-step="3">UCI · Box 7</span>
-    <a class="hero-card" data-hero-card href="#sala">
-      <span class="hero-card__in">
-        <span class="hero-card__code">EM-0733</span>
-        <span class="hero-card__name">Respirador</span>
-        <span class="hero-card__meta">Operativo · Próximo preventivo 08/01/2027</span>
-        <span class="hero-card__go">Verlo en la sala de ejemplo</span>
-      </span>
-    </a>
-    <img class="hero-fallback" src="img/dyftec-isotipo-color-1040.webp" alt="" width="520" height="321">
-  </div>
-  <div class="hero-steps" data-hero-steps>
-    <p class="hero-steps__title">Así encuentra dyMap un equipo <span>(datos de ejemplo)</span></p>
-    <ol>
-      <li><button type="button" data-step="0"><b>1</b>Hospital</button></li>
-      <li><button type="button" data-step="1"><b>2</b>Edificio</button></li>
-      <li><button type="button" data-step="2"><b>3</b>Planta</button></li>
-      <li><button type="button" data-step="3"><b>4</b>Sala</button></li>
-      <li><button type="button" data-step="4"><b>5</b>Equipo</button></li>
-    </ol>
+
+    <div class="tour-caps" aria-live="polite">
+      <p class="tour-cap" data-cap="1"><b>Edificio B, abierto por plantas.</b> Un hospital tiene edificios, plantas y salas. dyMap guarda esa estructura tal como es.</p>
+      <p class="tour-cap" data-cap="2"><b>Planta 2.</b> Cada sala con sus equipos. Los que salen en ámbar tienen una revisión pendiente.</p>
+      <p class="tour-cap" data-cap="3"><b>UCI, box 7.</b> Cada equipo de la sala tiene su propia ficha.</p>
+      <p class="tour-cap" data-cap="4"><b>Respirador <span class="nw">EM-0733</span>.</b> Dónde está, qué mantenimiento lleva y qué documentos tiene. En una sola ficha. <a class="link link--light" href="#sala">Verlo en la sala de ejemplo</a></p>
+    </div>
+
+    <div class="hero-steps" data-hero-steps>
+      <p class="hero-steps__title">Baja para recorrer el hospital <span>(datos de ejemplo)</span></p>
+      <ol>
+        <li><button type="button" data-step="0"><b>1</b>Hospital</button></li>
+        <li><button type="button" data-step="1"><b>2</b>Edificio</button></li>
+        <li><button type="button" data-step="2"><b>3</b>Planta</button></li>
+        <li><button type="button" data-step="3"><b>4</b>Sala</button></li>
+        <li><button type="button" data-step="4"><b>5</b>Equipo</button></li>
+      </ol>
+    </div>
   </div>
 </section>
 
@@ -90,22 +100,22 @@
 <section class="problem section" aria-labelledby="problem-title">
   <div class="wrap">
     <div class="problem__head">
-      <h2 id="problem-title" class="problem__title reveal">El Excel aguanta. Hasta que llega la auditoría.</h2>
-      <div class="switch reveal" role="group" aria-label="Comparar">
+      <h2 id="problem-title" class="problem__title">El Excel aguanta. Hasta que llega la auditoría.</h2>
+      <div class="switch" role="group" aria-label="Comparar">
         <button type="button" aria-pressed="true" data-mode="antes">Con Excel</button>
         <button type="button" aria-pressed="false" data-mode="despues">Con dyMap</button>
       </div>
     </div>
-    <ul class="problem__list" data-problem>
-      <li class="reveal">
+    <ul class="problem__list" data-problem aria-live="polite">
+      <li>
         <span data-antes>«¿El desfibrilador de Urgencias pasó la revisión?» Para contestar hay que abrir tres hojas de cálculo.</span>
         <span data-despues hidden>Escribes «desfibrilador» y ves cuándo se revisó y cuándo toca la próxima vez.</span>
       </li>
-      <li class="reveal">
+      <li>
         <span data-antes>El certificado está en un correo de hace dos años. Si alguien lo encuentra.</span>
         <span data-despues hidden>El certificado está en la ficha del equipo, junto al manual y la referencia UDI.</span>
       </li>
-      <li class="reveal">
+      <li>
         <span data-antes>Cuando se jubila el técnico que se lo sabía todo, el historial se va con él.</span>
         <span data-despues hidden>Lo que sabía el técnico queda escrito en el historial de cada equipo.</span>
       </li>
@@ -116,22 +126,73 @@
 <!-- ---------- 3. Cómo lo ordena dyMap ---------- -->
 <section class="how section" id="como-funciona" aria-labelledby="how-title">
   <div class="wrap">
-    <h2 id="how-title" class="h2 reveal">Así ordena dyMap el mantenimiento.</h2>
-    <ol class="flow">
-      <li class="reveal">
-        <h3>Ordena</h3>
-        <p>Cada equipo en su sitio: sede, edificio, sala. Con su criticidad y el punto de su vida útil en el que está.</p>
-      </li>
-      <li class="reveal">
-        <h3>Conecta</h3>
-        <p>A cada equipo le cuelga lo suyo: manuales, certificados, referencia UDI, contratos, repuestos y cada intervención, sea preventiva, correctiva o regulada.</p>
-      </li>
-      <li class="reveal">
-        <h3>Muestra</h3>
-        <p>Informes de disponibilidad, tiempos de respuesta y cumplimiento, para decidir con datos y no de memoria.</p>
-      </li>
-    </ol>
-    <p class="how__integr reveal">Y se conecta con lo que ya tienes: <strong>ERP, BI, portales y sistemas clínicos.</strong> <a class="link" href="dymap.html">Ver dyMap por dentro</a></p>
+    <h2 id="how-title" class="h2">Así ordena dyMap el mantenimiento.</h2>
+    <div class="how__grid" data-tabs>
+      <div class="verbs" role="tablist" aria-label="Qué hace dyMap">
+        <button role="tab" id="t-ordena" aria-controls="v-ordena" aria-selected="true">
+          <span class="verbs__w">Ordena</span>
+          <span class="verbs__d">Cada equipo en su sitio: sede, edificio, sala. Con su criticidad y el punto de su vida útil en el que está.</span>
+        </button>
+        <button role="tab" id="t-conecta" aria-controls="v-conecta" aria-selected="false" tabindex="-1">
+          <span class="verbs__w">Conecta</span>
+          <span class="verbs__d">A cada equipo le cuelga lo suyo: manuales, certificados, referencia UDI, contratos, repuestos y cada intervención, sea preventiva, correctiva o regulada.</span>
+        </button>
+        <button role="tab" id="t-muestra" aria-controls="v-muestra" aria-selected="false" tabindex="-1">
+          <span class="verbs__w">Muestra</span>
+          <span class="verbs__d">Informes de disponibilidad, tiempos de respuesta y cumplimiento, para decidir con datos y no de memoria.</span>
+        </button>
+      </div>
+
+      <div class="record">
+        <div class="record__head">
+          <p class="record__code">EM-0733</p>
+          <p class="record__name">Respirador</p>
+          <p class="record__note">Ficha de ejemplo</p>
+        </div>
+
+        <div class="record__panel" role="tabpanel" id="v-ordena" aria-labelledby="t-ordena">
+          <ol class="path">
+            <li>Hospital de ejemplo</li>
+            <li>Edificio B</li>
+            <li>Planta 2</li>
+            <li>UCI, box 7</li>
+            <li>Respirador</li>
+          </ol>
+          <dl class="record__facts">
+            <div><dt>Criticidad</dt><dd>Alta</dd></div>
+            <div><dt>Vida útil</dt><dd><span class="life" style="--v:40%"><i></i></span>Año 4 de 10</dd></div>
+          </dl>
+        </div>
+
+        <div class="record__panel" role="tabpanel" id="v-conecta" aria-labelledby="t-conecta" hidden>
+          <ul class="attach">
+            <li><b>Manual de uso</b><span>Documento</span></li>
+            <li><b>Certificado de calibración</b><span>Vence el 08/10/2027</span></li>
+            <li><b>Referencia UDI</b><span>Trazabilidad</span></li>
+            <li><b>Contrato de mantenimiento</b><span>Externo</span></li>
+            <li><b>Sensor de flujo</b><span>Repuesto, 2 en almacén</span></li>
+            <li><b>3 intervenciones</b><span>2 preventivas, 1 correctiva</span></li>
+          </ul>
+        </div>
+
+        <div class="record__panel" role="tabpanel" id="v-muestra" aria-labelledby="t-muestra" hidden>
+          <p class="chart__title">Disponibilidad por mes</p>
+          <ol class="chart">
+            <li style="--v:99"><span>Jul</span><b>99 %</b></li>
+            <li style="--v:100"><span>Ago</span><b>100 %</b></li>
+            <li style="--v:96"><span>Sep</span><b>96 %</b></li>
+            <li style="--v:100"><span>Oct</span><b>100 %</b></li>
+            <li style="--v:100"><span>Nov</span><b>100 %</b></li>
+            <li style="--v:98"><span>Dic</span><b>98 %</b></li>
+          </ol>
+          <dl class="record__facts">
+            <div><dt>Respuesta media a una avería</dt><dd>1 h</dd></div>
+            <div><dt>Preventivos a tiempo</dt><dd>4 de 4</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+    <p class="how__integr">Y se conecta con lo que ya tienes: ERP, BI, portales y sistemas clínicos. <a class="link" href="dymap.html">Ver dyMap por dentro</a></p>
   </div>
 </section>
 
@@ -141,12 +202,12 @@
   <div class="wrap">
     <div class="room__head">
       <div>
-        <h2 id="room-title" class="h2 reveal">Entra en un box de UCI.</h2>
-        <p class="room__intro reveal">Pulsa un equipo y verás su etiqueta, su historial y sus documentos. Arrastra para girar la sala.</p>
+        <h2 id="room-title" class="h2">Entra en un box de UCI.</h2>
+        <p class="room__intro">Pulsa un equipo y verás su etiqueta, su historial y sus documentos. Arrastra para girar la sala.</p>
       </div>
-      <p class="tag-note reveal">Sala y datos de ejemplo. No es una captura de dyMap.</p>
+      <p class="tag-note">Sala y datos de ejemplo. No es una captura de dyMap.</p>
     </div>
-    <div class="room__ui reveal" data-room>
+    <div class="room__ui" data-room>
       <div class="room__stage" data-room-stage>
         <canvas aria-label="Box de UCI de ejemplo en 3D"></canvas>
         <div class="room__pins" data-pins></div>
@@ -161,25 +222,27 @@
 <!-- ---------- 5. Sectores ---------- -->
 <section class="sectors section" id="sectores" aria-labelledby="sectors-title">
   <div class="wrap">
-    <h2 id="sectors-title" class="h2 reveal">Hospitales primero. También industria y proyectos.</h2>
-    <div class="sectors__grid">
-      <article class="sector sector--main reveal">
-        <p class="sector__name">Sanidad</p>
-        <h3 class="sector__claim">dyftec, tecnología que cuida la salud.</h3>
-        <p>Electromedicina, UCI y quirófanos. Cada equipo localizado, revisado y con su historial a mano cuando llega la auditoría.</p>
-        <p>Trazabilidad UDI y MDR donde aplica, y conexión con el HIS y el ERP del hospital.</p>
-        <a class="link link--light" href="sanidad.html">Ver Sanidad</a>
-      </article>
-      <article class="sector reveal">
-        <h3 class="sector__name">Industria</h3>
-        <p>Líneas de producción, utilidades y activos críticos de planta. Todo a la vista, con menos papeleo y menos errores al pasar datos a mano.</p>
-        <a class="link" href="industria.html">Ver Industria</a>
-      </article>
-      <article class="sector reveal">
-        <h3 class="sector__name">Proyectos y fabricación</h3>
-        <p>Reformas complejas, fabricación de equipos y llave en mano. Lo que se instala queda documentado desde el primer día.</p>
-        <a class="link" href="proyectos-fabricacion.html">Ver Proyectos y fabricación</a>
-      </article>
+    <h2 id="sectors-title" class="h2">Hospitales primero. También industria y proyectos.</h2>
+    <div class="srows">
+      <a class="srow srow--main" href="sanidad.html">
+        <span class="srow__name">Sanidad</span>
+        <span class="srow__body">
+          <span class="srow__claim">dyftec, tecnología que cuida la salud.</span>
+          <span class="srow__text">Electromedicina, UCI y quirófanos. Cada equipo localizado, revisado y con su historial a mano cuando llega la auditoría. Trazabilidad UDI y MDR donde aplica, y conexión con el HIS y el ERP del hospital.</span>
+        </span>
+      </a>
+      <a class="srow" href="industria.html">
+        <span class="srow__name">Industria</span>
+        <span class="srow__body">
+          <span class="srow__text">Líneas de producción, utilidades y activos críticos de planta. Todo a la vista, con menos papeleo y menos errores al pasar datos a mano.</span>
+        </span>
+      </a>
+      <a class="srow" href="proyectos-fabricacion.html">
+        <span class="srow__name">Proyectos y fabricación</span>
+        <span class="srow__body">
+          <span class="srow__text">Reformas complejas, fabricación de equipos y llave en mano. Lo que se instala queda documentado desde el primer día.</span>
+        </span>
+      </a>
     </div>
   </div>
 </section>
@@ -187,8 +250,8 @@
 <!-- ---------- 6. Quién decide ---------- -->
 <section class="roles section" id="personas" aria-labelledby="roles-title">
   <div class="wrap">
-    <h2 id="roles-title" class="h2 reveal">En un hospital, comprar software lo deciden tres personas.</h2>
-    <div class="roles__ui reveal" data-tabs>
+    <h2 id="roles-title" class="h2">En un hospital, comprar software lo deciden tres personas.</h2>
+    <div class="roles__ui" data-tabs>
       <div class="roles__tabs" role="tablist" aria-label="Elige quién eres">
         <button role="tab" id="tab-mant" aria-controls="panel-mant" aria-selected="true">Llevo el mantenimiento</button>
         <button role="tab" id="tab-gasto" aria-controls="panel-gasto" aria-selected="false" tabindex="-1">Decido el gasto</button>
@@ -224,30 +287,30 @@
 <!-- ---------- 7. Cómo trabajamos ---------- -->
 <section class="work section section--dark" id="como-trabajamos" aria-labelledby="work-title">
   <div class="wrap">
-    <h2 id="work-title" class="h2 reveal">Lo instalamos, te enseñamos a usarlo y seguimos ahí.</h2>
-    <p class="work__lead reveal">dyftec hace la consultoría, el desarrollo, la implantación, la formación y el soporte. Y te dice qué hace dyMap y también lo que no hace.</p>
+    <h2 id="work-title" class="h2">Lo instalamos, te enseñamos a usarlo y seguimos ahí.</h2>
+    <p class="work__lead">dyftec hace la consultoría, el desarrollo, la implantación, la formación y el soporte. Y te dice qué hace dyMap y también lo que no hace.</p>
     <dl class="values">
-      <div class="reveal"><dt>Orden</dt><dd>La información dispersa se convierte en una estructura clara y accesible.</dd></div>
-      <div class="reveal"><dt>Contexto</dt><dd>Cada dato se vincula con su activo, su ubicación y su historia.</dd></div>
-      <div class="reveal"><dt>Continuidad</dt><dd>El conocimiento técnico permanece aunque cambien las personas.</dd></div>
-      <div class="reveal"><dt>Cercanía</dt><dd>Soluciones adaptadas a cada organización y un soporte humano.</dd></div>
+      <div><dt>Orden</dt><dd>La información dispersa se convierte en una estructura clara y accesible.</dd></div>
+      <div><dt>Contexto</dt><dd>Cada dato se vincula con su activo, su ubicación y su historia.</dd></div>
+      <div><dt>Continuidad</dt><dd>El conocimiento técnico permanece aunque cambien las personas.</dd></div>
+      <div><dt>Cercanía</dt><dd>Soluciones adaptadas a cada organización y un soporte humano.</dd></div>
     </dl>
-    <ol class="milestones reveal" aria-label="Hitos">
+    <ol class="milestones" aria-label="Hitos">
       <li><b>2018</b> dyftec nace en Gijón.</li>
       <li><b>2020</b> Reconocimiento del Cluster TIC Asturias en el sector sanitario.</li>
       <li><b>2023</b> dyMap, finalista en ANCES Open Innovation.</li>
     </ol>
-    <p class="more reveal"><a class="link link--light" href="nosotros.html">Conocer dyftec</a></p>
+    <p class="more"><a class="link link--light" href="nosotros.html">Conocer dyftec</a></p>
   </div>
 </section>
 
 <!-- ---------- 8. Pedir la demo: el correo se escribe solo ---------- -->
 <section class="cta section" id="demo" aria-labelledby="cta-title">
   <div class="wrap">
-    <p class="cta__promise reveal">Ingenio para cuidar lo que importa.</p>
-    <h2 id="cta-title" class="h2 reveal">Pide una demo con equipos como los tuyos.</h2>
-    <p class="cta__sub reveal">Marca cuatro cosas y el correo se escribe solo. Lo envías tú desde tu programa de correo.</p>
-    <form class="mailer reveal" data-mailer>
+    <p class="cta__promise">Ingenio para cuidar lo que importa.</p>
+    <h2 id="cta-title" class="h2">Pide una demo con equipos como los tuyos.</h2>
+    <p class="cta__sub">Marca cuatro cosas y el correo se escribe solo. Lo envías tú desde tu programa de correo.</p>
+    <form class="mailer" data-mailer>
       <div class="mailer__steps">
         <fieldset>
           <legend>¿Dónde trabajas?</legend>
@@ -332,8 +395,8 @@
   </div>
 </footer>
 
-<script src="main.js?v=4" defer></script>
-<script type="module" src="escena-portada.js?v=3"></script>
+<script src="main.js?v=5" defer></script>
+<script type="module" src="escena-portada.js?v=6"></script>
 <script type="module" src="sala.js?v=3"></script>
 </body>
 </html>
