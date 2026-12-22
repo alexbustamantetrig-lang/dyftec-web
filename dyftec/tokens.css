@@ -1,0 +1,28 @@
+/* dyftec: colores y tipografías del Manual de Identidad Corporativa (2026) */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@300;400;500;600&display=swap');
+
+:root {
+  /* Principales */
+  --dyftec-noche: #0B1A3A;     /* fondos oscuros, titulares */
+  --dyftec-azul: #185698;      /* botones, enlaces */
+  --dyftec-violeta: #4A2A8C;   /* subtítulos, destacados */
+
+  /* Secundarios (acentos) */
+  --dyftec-turquesa: #2EC0C9;  /* sobre fondo oscuro; en claro, nunca para texto */
+  --dyftec-ciruela: #7A1F6E;
+  --dyftec-orquidea: #C084C4;  /* sobre fondo oscuro; en claro, nunca para texto */
+
+  /* Neutros usados en el Manual */
+  --dyftec-fondo: #F6F7FB;     /* blanco roto */
+  --dyftec-blanco: #FFFFFF;
+  --dyftec-linea: #DDE0E8;
+  --dyftec-texto: #4A5165;
+
+  /* Degradado: solo en elementos gráficos (filetes, fondos), no en texto largo */
+  --dyftec-degradado: linear-gradient(90deg, #185698, #2EC0C9 35%, #4A2A8C 70%, #C084C4);
+  /* Variante oscura, apta para llevar texto blanco encima */
+  --dyftec-degradado-oscuro: linear-gradient(120deg, #185698, #4A2A8C 60%, #7A1F6E);
+
+  --dyftec-titulares: 'Poppins', Arial, sans-serif; /* Light 300 a SemiBold 600 */
+  --dyftec-textos: 'Inter', Arial, sans-serif;      /* 400, 500, 600 */
+}
