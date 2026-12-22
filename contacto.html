@@ -6,7 +6,7 @@
 <!-- PROPUESTA ACADÉMICA: no es la web oficial de dyftec. No quitar el noindex. -->
 <meta name="robots" content="noindex, nofollow">
 <title>Contacto · Solicitar una demo de dyMap</title>
-<meta name="description" content="Solicita una demo de dyMap con tus casos o escribe a dyftec.">
+<meta name="description" content="Pide una demo de dyMap con equipos como los tuyos o escribe a dyftec.">
 <meta name="theme-color" content="#0B1A3A">
 <link rel="icon" href="dyftec/logo/favicon.ico" sizes="48x48">
 <link rel="icon" href="dyftec/logo/favicon-192.png" type="image/png" sizes="192x192">
@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="dyftec/tokens.css">
-<link rel="stylesheet" href="styles.css?v=2">
+<link rel="stylesheet" href="styles.css?v=3">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -48,41 +48,78 @@
   <div class="hero__inner hero__inner--page">
     <div class="hero__text">
       <p class="hero__kicker">Contacto</p>
-      <h1 id="page-title" class="hero__title">Cuéntanos qué mantienes y te enseñamos dyMap con tus casos.</h1>
-      <p class="hero__lead">Déjanos tus datos y te escribimos para preparar la demo. Te respondemos en <mark class="tbc">[POR CONFIRMAR]</mark>.</p>
+      <h1 id="page-title" class="hero__title">Pide una demo con equipos como los tuyos.</h1>
+      <p class="hero__lead">Marca cuatro cosas y el correo se escribe solo. Te respondemos en <mark class="tbc">[POR CONFIRMAR]</mark>.</p>
     </div>
   </div>
 </section>
 
 <section class="section" id="demo" aria-labelledby="c-title">
-  <div class="wrap cta__wrap">
-    <div class="cta__text">
-      <h2 id="c-title" class="h2 reveal">Solicitar demo.</h2>
-      <dl class="contact reveal">
-        <div><dt>Correo</dt><dd><a href="mailto:comercial@dyftec.com">comercial@dyftec.com</a></dd></div>
-        <div><dt>Teléfono</dt><dd><mark class="tbc">[POR CONFIRMAR]</mark></dd></div>
-        <div><dt>Dirección</dt><dd>Los Prados 166, Gijón (Asturias)<br><mark class="tbc">[dirección completa POR CONFIRMAR]</mark></dd></div>
-        <div><dt>¿Ya eres cliente?</dt><dd><a href="https://dyftec.com/intranet/" rel="noopener">Acceso clientes</a></dd></div>
-      </dl>
-    </div>
-    <form class="form reveal" data-form novalidate>
-      <p class="form__note">Formulario de muestra: esta propuesta no envía datos.</p>
-      <label>Nombre<input name="nombre" autocomplete="name" required></label>
-      <label>Organización<input name="organizacion" autocomplete="organization" required></label>
-      <label>Correo<input name="correo" type="email" autocomplete="email" required></label>
-      <label>Sector
-        <select name="sector">
-          <option>Sanidad</option>
-          <option>Industria</option>
-          <option>Proyectos y fabricación</option>
-          <option>Otro</option>
-        </select>
-      </label>
-      <label class="form__wide">¿Qué necesitas mantener?<textarea name="mensaje" rows="3" placeholder="Por ejemplo: 400 equipos de electromedicina en dos edificios"></textarea></label>
-      <label class="form__check"><input type="checkbox" name="privacidad" required> <span>He leído y acepto el <a href="https://dyftec.com/es/legal-privacy.html" rel="noopener">aviso legal y la política de privacidad</a>.</span></label>
-      <button class="btn btn--primary" type="submit">Solicitar demo</button>
-      <p class="form__msg" data-form-msg role="status"></p>
+  <div class="wrap">
+    <h2 id="c-title" class="sr">Escribir a dyftec</h2>
+    <form class="mailer reveal" data-mailer>
+      <div class="mailer__steps">
+        <fieldset>
+          <legend>¿Dónde trabajas?</legend>
+          <div class="chips">
+            <label><input type="radio" name="sector" value="un hospital o clínica" checked><span>Hospital o clínica</span></label>
+            <label><input type="radio" name="sector" value="una empresa de tecnología médica"><span>Tecnología médica</span></label>
+            <label><input type="radio" name="sector" value="la industria"><span>Industria</span></label>
+            <label><input type="radio" name="sector" value="proyectos y fabricación"><span>Proyectos y fabricación</span></label>
+            <label><input type="radio" name="sector" value="otro sector"><span>Otro</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>¿Cuántos equipos mantenéis, más o menos?</legend>
+          <div class="chips">
+            <label><input type="radio" name="equipos" value="menos de 100"><span>Menos de 100</span></label>
+            <label><input type="radio" name="equipos" value="entre 100 y 500" checked><span>100 a 500</span></label>
+            <label><input type="radio" name="equipos" value="entre 500 y 2.000"><span>500 a 2.000</span></label>
+            <label><input type="radio" name="equipos" value="más de 2.000"><span>Más de 2.000</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>¿Qué os preocupa más? <small>Puedes marcar varias</small></legend>
+          <div class="chips">
+            <label><input type="checkbox" name="preocupa" value="preparar las auditorías"><span>Las auditorías</span></label>
+            <label><input type="checkbox" name="preocupa" value="que los preventivos se cumplan"><span>Los preventivos</span></label>
+            <label><input type="checkbox" name="preocupa" value="saber dónde está cada equipo"><span>Saber dónde está cada equipo</span></label>
+            <label><input type="checkbox" name="preocupa" value="conectarlo con el HIS o el ERP"><span>Conectar con el HIS o el ERP</span></label>
+            <label><input type="checkbox" name="preocupa" value="el precio"><span>El precio</span></label>
+          </div>
+        </fieldset>
+        <div class="mailer__who">
+          <label>Tu nombre<input name="nombre" autocomplete="name" placeholder="Por ejemplo, Marta"></label>
+          <label>Organización<input name="org" autocomplete="organization" placeholder="Por ejemplo, Hospital de…"></label>
+        </div>
+      </div>
+      <div class="mailer__preview">
+        <div class="mail" aria-label="Vista previa del correo">
+          <div class="mail__bar" aria-hidden="true"><i></i><i></i><i></i></div>
+          <p class="mail__row"><b>Para</b> <span data-mail-to>comercial@dyftec.com</span></p>
+          <p class="mail__row"><b>Asunto</b> <span data-mail-subject></span></p>
+          <div class="mail__body" data-mail-body></div>
+        </div>
+        <div class="mailer__actions">
+          <a class="btn btn--primary" data-mail-open href="mailto:comercial@dyftec.com">Abrir en mi correo</a>
+          <button class="btn btn--outline" type="button" data-mail-copy>Copiar el texto</button>
+        </div>
+        <p class="mailer__note" data-mail-msg role="status">Esta web no guarda nada: el correo sale de tu programa de correo.</p>
+      </div>
     </form>
+  </div>
+</section>
+
+<section class="section section--paper" aria-labelledby="c-data">
+  <div class="wrap split">
+    <h2 id="c-data" class="h2 reveal">Otras formas de contacto.</h2>
+    <dl class="contact reveal">
+      <div><dt>Correo</dt><dd><a href="mailto:comercial@dyftec.com">comercial@dyftec.com</a></dd></div>
+      <div><dt>Teléfono</dt><dd><mark class="tbc">[POR CONFIRMAR]</mark></dd></div>
+      <div><dt>WhatsApp</dt><dd><mark class="tbc">[POR CONFIRMAR: si dyftec quiere atender por WhatsApp, el mismo mensaje se puede enviar por ahí]</mark></dd></div>
+      <div><dt>Dirección</dt><dd>Los Prados 166, Gijón (Asturias)<br><mark class="tbc">[dirección completa POR CONFIRMAR]</mark></dd></div>
+      <div><dt>¿Ya eres cliente?</dt><dd><a href="https://dyftec.com/intranet/" rel="noopener">Acceso clientes</a></dd></div>
+    </dl>
   </div>
 </section>
 
@@ -119,9 +156,6 @@
   </div>
 </footer>
 
-<!-- Botón fijo en móvil -->
-<a class="sticky-cta btn btn--primary" href="#demo" data-sticky>Solicitar demo</a>
-
-<script src="main.js?v=2" defer></script>
+<script src="main.js?v=3" defer></script>
 </body>
 </html>

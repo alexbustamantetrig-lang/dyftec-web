@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="dyftec/tokens.css">
-<link rel="stylesheet" href="styles.css?v=2">
+<link rel="stylesheet" href="styles.css?v=3">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -80,6 +80,41 @@
         <a class="btn btn--outline" href="contacto.html">Hablar con dyftec</a>
       </article>
     </div>
+  </div>
+</section>
+
+<section class="section section--dark" id="calcula" aria-labelledby="calc-title">
+  <div class="hero__grid" aria-hidden="true"></div>
+  <div class="wrap">
+    <h2 id="calc-title" class="h2 reveal">¿Cuánto te costaría?</h2>
+    <p class="lead lead--dark reveal">Mueve los controles. La cuenta sale de los precios publicados, al mes y sin impuestos.</p>
+    <div class="calc reveal" data-calc>
+      <div class="calc__inputs">
+        <label class="calc__range">Personas trabajando a la vez <output data-calc-users-out>4</output>
+          <input type="range" min="1" max="25" value="4" data-calc-users>
+        </label>
+        <fieldset>
+          <legend>Además necesito</legend>
+          <div class="chips chips--dark">
+            <label><input type="checkbox" data-calc-opt="movilidad"><span>Usarlo en el móvil</span></label>
+            <label><input type="checkbox" data-calc-opt="informes"><span>Personalizar informes</span></label>
+            <label><input type="checkbox" data-calc-opt="idiomas"><span>Varios idiomas</span></label>
+            <label><input type="checkbox" data-calc-opt="contabilidad"><span>Contabilidad (España)</span></label>
+            <label><input type="checkbox" data-calc-opt="oficios"><span>Más de un oficio o almacén</span></label>
+            <label><input type="checkbox" data-calc-opt="empresas"><span>Varias empresas</span></label>
+          </div>
+        </fieldset>
+      </div>
+      <div class="calc__result" aria-live="polite">
+        <p class="calc__label">Te encaja</p>
+        <p class="calc__plan" data-calc-plan>Taller</p>
+        <p class="calc__price" data-calc-price></p>
+        <ul class="calc__lines" data-calc-lines></ul>
+        <p class="calc__alt" data-calc-alt></p>
+        <a class="btn btn--light" href="contacto.html">Pedir una demo</a>
+      </div>
+    </div>
+    <p class="note note--dark reveal">Es una estimación orientativa con la tarifa pública. Los usuarios creados también tienen tope (9, 18 y 54): cómo se amplía, <mark class="tbc">[POR CONFIRMAR]</mark>.</p>
   </div>
 </section>
 
@@ -174,9 +209,6 @@
   </div>
 </footer>
 
-<!-- Botón fijo en móvil -->
-<a class="sticky-cta btn btn--primary" href="contacto.html" data-sticky>Solicitar demo</a>
-
-<script src="main.js?v=2" defer></script>
+<script src="main.js?v=3" defer></script>
 </body>
 </html>
